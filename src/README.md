@@ -2,28 +2,32 @@
 
 Sistema de gestión de inventarios desarrollado como prototipo académico con diseño limpio, funcional y enfocado en usuarios no técnicos.
 
-## 🎨 Identidad Visual
+## Identidad Visual
 
 - **Primario**: Naranja Intenso (#FF8C00)
 - **Secundario**: Negro (#1A1A1A) - Barra lateral
 - **Fondo**: Blanco (#FFFFFF) y Gris Claro (#F9FAFB)
 - **Estilo**: Industrial, Limpio, Basado en Tarjetas
 
-## 👥 Roles y Permisos
+## Roles y Permisos
 
 El sistema cuenta con 8 perfiles de usuario con acceso diferenciado:
 
 ### Administrador
-- ✅ Acceso Total
-- Dashboard, Inventario, Movimientos, Kits, Auditoría, Usuarios
+- Acceso Total
+- Dashboard, Inventario, Movimientos, Kits, Auditoría, Usuarios, Proyectos, Proveedores
+
+### Gerente de Proyectos
+- Dashboard, Auditoría, Gestión de Proyectos
+- Visualización estratégica y planificación
 
 ### Gestor de Inventario
 - Dashboard, Inventario (Edición Completa), Movimientos, Kits
 - Puede editar stock y crear kits
 
 ### Comprador
-- Dashboard, Inventario (Solo Lectura)
-- Foco en alertas de stock y reposición
+- Dashboard, Inventario (Solo Lectura), Proveedores
+- Foco en alertas de stock, precios y gestión de proveedores
 
 ### Encargado de Logística
 - Dashboard, Movimientos
@@ -37,12 +41,9 @@ El sistema cuenta con 8 perfiles de usuario con acceso diferenciado:
 - Dashboard, Auditoría
 - Visualización de informes
 
-### Gerente de Proyectos
-- Dashboard, Auditoría
-- Visualización estratégica
-
 ### Trabajador de Planta
 - Dashboard, Inventario (solo lectura)
+- Portal de Solicitudes de Insumos
 
 ## 📋 Funcionalidades
 
@@ -82,17 +83,30 @@ El sistema cuenta con 8 perfiles de usuario con acceso diferenciado:
 - Cálculo automático de disponibilidad
 - Visualización de kits máximos posibles
 
-### PANTALLA 5: Auditoría (HU-06, HU-07)
+### PANTALLA 5: Proveedores (HU-06)
+- Gestión de cartera de proveedores
+- Buscador por nombre o categoría
+- Tarjetas de contacto con estado Activo/Inactivo
+
+### PANTALLA 6: Auditoría (HU-07)
 Diseño específico con estructura limpia:
 - **Sección Superior**: 3 tarjetas (Total Productos, Total Unidades, Productos en Stock Bajo)
-- **Sección Media**: Resumen de Movimientos
-  - Caja verde: Total Entradas
-  - Caja roja: Total Salidas
-- **Sección Inferior**: Detalle de Inventario
-  - Tabla con columnas: Producto, N° Serie, Ubicación, Cantidad, Umbral, Estado
-  - Badge "Crítico" en rojo para stock bajo
+- **Sección Media**: Resumen de Movimientos (Entradas vs Salidas)
+- **Sección Inferior**: Detalle de Inventario con semáforo de estado
+- Botón simulado de exportación a PDF/Excel
 
-### PANTALLA 6: Admin Usuarios (HU-10)
+### PANTALLA 7: Agenda de Proyectos (HU-11)
+- Organización visual de trabajos en curso mediante tarjetas
+- Indicadores de **Prioridad** (Alta, Media, Baja) y **Estado** (Pendiente, En Proceso, Terminado)
+- Formulario modal para agendar nuevos proyectos con plazos definidos
+- Edición rápida de estados y eliminación de proyectos
+
+### PANTALLA 8: Portal de Solicitudes (HU-12)
+- Catálogo visual tipo e-commerce para trabajadores
+- **Stock en tiempo real**: Botón de solicitud se bloquea si el stock es 0
+- Panel lateral "Mis Solicitudes" con historial de pedidos y estado
+
+### PANTALLA 9: Admin Usuarios (HU-10)
 - Tabla de usuarios registrados
 - Solo visible para Administrador
 - Acciones: Editar usuario, Bloquear/Desbloquear
@@ -117,30 +131,25 @@ npm install
 ```bash
 npm run dev
 ```
+4. Abrir el navegador en: http://localhost:5173
 
-4. Abrir el navegador en: `http://localhost:5173`
-
-### Scripts Disponibles
-
-```bash
+## Scripts Disponibles
 npm run dev      # Inicia el servidor de desarrollo
 npm run build    # Compila el proyecto para producción
 npm run preview  # Previsualiza la versión de producción
-```
 
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
+React 18 con TypeScript
+Vite - Build tool
+Tailwind CSS v4 - Estilos
+Lucide React - Iconos
+Radix UI - Componentes accesibles
+Sonner - Notificaciones toast
 
-- **React 18** con TypeScript
-- **Vite** - Build tool
-- **Tailwind CSS v4** - Estilos
-- **Lucide React** - Iconos
-- **Radix UI** - Componentes accesibles
-- **Sonner** - Notificaciones toast
+## Estructura del Proyecto
 
-## 📦 Estructura del Proyecto
-
-```
-/
+```text
+src/
 ├── components/
 │   ├── auth/
 │   │   ├── AuthProvider.tsx      # Contexto de autenticación
@@ -154,90 +163,84 @@ npm run preview  # Previsualiza la versión de producción
 │   │   ├── Movimientos.tsx       # Entradas y salidas
 │   │   ├── Kits.tsx              # Armado de kits
 │   │   ├── Auditoria.tsx         # Auditoría de inventario
-│   │   └── Usuarios.tsx          # Administración de usuarios
-│   └── ui/                       # Componentes reutilizables
+│   │   ├── Usuarios.tsx          # Administración de usuarios
+│   │   ├── Proyectos.tsx         # Agenda de proyectos
+│   │   ├── Solicitudes.tsx       # Portal de insumos
+│   │   └── Proveedores.tsx       # Gestión de proveedores
+│   └── ui/                       # Componentes reutilizables (Botones, Inputs, etc.)
 ├── styles/
 │   └── globals.css               # Estilos globales y variables CSS
-├── App.tsx                       # Componente principal
-└── package.json                  # Dependencias y scripts
+├── App.tsx                       # Componente principal y Rutas
+└── main.tsx                      # Punto de entrada de la aplicación
 ```
 
-## 🔐 Credenciales de Prueba
+## Credenciales de Prueba
 
-### Administrador
-- Email: `admin@maestranzas.com`
-- Password: `admin123`
-- Acceso: TODAS las pantallas
+## Administrador
+Email: admin@maestranzas.com
+Password: admin123
+Acceso: TODAS las pantallas
 
-### Gestor de Inventario
-- Email: `gestor@maestranzas.com`
-- Password: `gestor123`
-- Acceso: Dashboard, Inventario, Movimientos, Kits
+## Gestor de Inventario
+Email: gestor@maestranzas.com
+Password: gestor123
+Acceso: Dashboard, Inventario, Movimientos, Kits
 
-### Comprador
-- Email: `comprador@maestranzas.com`
-- Password: `comprador123`
-- Acceso: Dashboard, Inventario (lectura), Auditoría
+## Comprador
+Email: comprador@maestranzas.com
+Password: comprador123
+Acceso: Dashboard, Inventario (lectura), Auditoría, Proveedores
 
-### Encargado de Logística
-- Email: `logistica@maestranzas.com`
-- Password: `logistica123`
-- Acceso: Dashboard, Movimientos
+## Encargado de Logística
+Email: logistica@maestranzas.com
+Password: logistica123
+Acceso: Dashboard, Movimientos
 
-### Jefe de Producción
-- Email: `produccion@maestranzas.com`
-- Password: `produccion123`
-- Acceso: Dashboard, Inventario (lectura), Kits
+## Jefe de Producción
+Email: produccion@maestranzas.com
+Password: produccion123
+Acceso: Dashboard, Inventario (lectura), Kits
 
-**Nota**: También puedes crear nuevas cuentas usando el formulario de registro.
+## Auditor
+Email: auditor@maestranzas.com
+Password: auditor123
+Acceso: Dashboard, Auditoría
 
-## ✨ Mejoras Recientes Implementadas
+## Gerente de Proyectos
+Email: proyectos@maestranzas.com
+Password: proyectos123
+Acceso: Dashboard, Agenda Proyectos, Auditoría
 
-### 1. Matriz de Permisos de Vistas (Sidebar Condicional)
-Cada rol de usuario ahora ve únicamente las pantallas a las que tiene permiso de acceso:
-- **Administrador**: Ve TODAS las pantallas
-- **Gestor de Inventario**: Dashboard, Inventario, Movimientos, Kits (SIN Auditoría ni Usuarios)
-- **Comprador**: Dashboard, Inventario (lectura), Auditoría (SIN Movimientos ni Kits)
-- **Encargado de Logística**: Dashboard, Movimientos (SIN Inventario ni otras pantallas)
-- **Jefe de Producción**: Dashboard, Inventario (lectura), Kits
+##  Trabajador de Planta
+Email: planta@maestranzas.com
+Password: planta123
+Acceso: Dashboard, Inventario (lectura), Solicitudes
 
-### 2. Sistema de Umbrales y Alertas Dinámicas
-- **Formulario de Inventario**: Nuevo campo "Stock Mínimo / Umbral de Alerta" configurable por producto
-- **Dashboard**: Las alertas ahora son dinámicas y filtran automáticamente productos donde `stock_actual <= stock_minimo`
-- **Botón de Acción**: Cada alerta incluye un botón "Solicitar Reposición" con notificación toast
-
-### 3. Validación de Cuentas Avanzada
-- **Login**: Verifica primero si el email existe en el sistema
-  - Si NO existe: "Error: Este correo no se encuentra registrado."
-  - Si existe pero contraseña incorrecta: "Credenciales incorrectas"
-- **Registro**: Valida duplicidad de email antes de crear la cuenta
-  - Si ya existe: "Este correo no está disponible / Ya registrado"
+Nota: También puedes crear nuevas cuentas usando el formulario de registro.
 
 ## 📝 Notas Importantes
+Prototipo Académico: Este sistema es un prototipo académico y no debe usarse para datos sensibles o PII.
+Estado Local: Los datos se almacenan en memoria (state de React) y se pierden al recargar la página.
+Responsive: El diseño es completamente responsive.
 
-- **Prototipo Académico**: Este sistema es un prototipo académico y no debe usarse para datos sensibles o PII.
-- **Estado Local**: Los datos se almacenan en memoria (state de React) y se pierden al recargar la página.
-- **Responsive**: El diseño es completamente responsive y se adapta a diferentes tamaños de pantalla.
-- **VS Code Compatible**: El proyecto está completamente configurado para trabajar con VS Code y TypeScript.
+## Historias de Usuario Implementadas
+```
+✅ HU-01: Registro de nuevos artículos
+✅ HU-02: Gestión de kits de ensamblaje
+✅ HU-03: Registro de entradas y salidas
+✅ HU-04: Control de lotes y vencimiento
+✅ HU-05: Alerta de stock crítico
+✅ HU-06: Gestión de proveedores
+✅ HU-07: Reporte de estado de inventario
+✅ HU-08: Acceso seguro por roles
+✅ HU-09: Consulta de historial de precios
+✅ HU-10: Administración de usuarios
+✅ HU-11: Gestión de agenda de proyectos
+✅ HU-12: Portal de solicitudes de insumos
+```
 
-## 🎯 Historias de Usuario Implementadas
+🤝 Contribución
+Este es un proyecto académico. Para sugerencias o mejoras, contacta al desarrollador - Yeider Catari
 
-- ✅ HU-01: Visualización de inventario
-- ✅ HU-02: Gestión de kits
-- ✅ HU-03: Registro de movimientos
-- ✅ HU-04: Alertas de vencimiento
-- ✅ HU-05: Dashboard con KPIs
-- ✅ HU-06: Auditoría de inventario
-- ✅ HU-07: Detalle de auditoría
-- ✅ HU-08: Registro con selección de rol
-- ✅ HU-09: Historial de precios
-- ✅ HU-10: Administración de usuarios
-- ✅ HU-12: Sistema de roles y permisos
-
-## 🤝 Contribución
-
-Este es un proyecto académico. Para sugerencias o mejoras, contacta al equipo de desarrollo.
-
-## 📄 Licencia
-
-Proyecto Académico - Maestranzas Unidos S.A.
+📄 Licencia
+Proyecto Académico - Yeider Catari / Maestranza

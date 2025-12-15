@@ -6,7 +6,9 @@ import {
   ClipboardCheck,
   Users,
   LogOut,
-  Truck
+  Truck,
+  Briefcase,
+  ShoppingCart
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useAuth } from '../auth/AuthProvider';
@@ -18,14 +20,17 @@ interface SidebarProps {
 
 // Definir qué vistas puede ver cada rol
 const rolePermissions: Record<string, string[]> = {
-  'Administrador': ['dashboard', 'inventario', 'movimientos', 'kits', 'proveedores', 'auditoria', 'usuarios'],
+  // Se agrega 'proyectos' y 'solicitudes' al Admin para control total
+  'Administrador': ['dashboard', 'inventario', 'movimientos', 'kits', 'proveedores', 'auditoria', 'usuarios', 'proyectos', 'solicitudes'],
   'Gestor de Inventario': ['dashboard', 'inventario', 'movimientos', 'kits'],
   'Comprador': ['dashboard', 'inventario', 'proveedores'],
   'Encargado de Logística': ['dashboard', 'movimientos'],
   'Jefe de Producción': ['dashboard', 'inventario', 'kits'],
   'Auditor': ['dashboard', 'auditoria'],
-  'Gerente de Proyectos': ['dashboard', 'auditoria'],
-  'Trabajador de Planta': ['dashboard', 'inventario'],
+  // ACTUALIZADO: Se agrega la vista 'proyectos'
+  'Gerente de Proyectos': ['dashboard', 'auditoria', 'proyectos'],
+  // ACTUALIZADO: Se agrega la vista 'solicitudes'
+  'Trabajador de Planta': ['dashboard', 'inventario', 'solicitudes'],
 };
 
 export function Sidebar({ currentView, onViewChange }: SidebarProps) {
@@ -34,12 +39,15 @@ export function Sidebar({ currentView, onViewChange }: SidebarProps) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'inventario', label: 'Inventario', icon: Package },
+    // NUEVOS ÍTEMS AGREGADOS
+    { id: 'solicitudes', label: 'Mis Solicitudes', icon: ShoppingCart },
+    { id: 'proyectos', label: 'Gestión Proyectos', icon: Briefcase },
+    // FIN NUEVOS ÍTEMS
     { id: 'movimientos', label: 'Movimientos', icon: ArrowLeftRight },
     { id: 'kits', label: 'Kits', icon: Box },
     { id: 'auditoria', label: 'Auditoría', icon: ClipboardCheck },
     { id: 'usuarios', label: 'Usuarios', icon: Users },
     { id: 'proveedores', label: 'Proveedores', icon: Truck },
-
   ];
 
   // Filtrar menú según permisos del rol

@@ -52,6 +52,41 @@ export function Usuarios() {
       role: 'Comprador',
       status: 'active',
     },
+    {
+      id: '4',
+      name: 'Carlos Logística',
+      email: 'logistica@maestranzas.com',
+      role: 'Encargado de Logística',
+      status: 'active',
+    },
+    {
+      id: '5',
+      name: 'Ana Producción',
+      email: 'produccion@maestranzas.com',
+      role: 'Jefe de Producción',
+      status: 'active',
+    },
+    {
+      id: '6',
+      name: 'Pedro Auditor',
+      email: 'auditor@maestranzas.com',
+      role: 'Auditor',
+      status: 'active',
+    },
+    {
+      id: '7',
+      name: 'Sofia Gerente',
+      email: 'proyectos@maestranzas.com',
+      role: 'Gerente de Proyectos',
+      status: 'active',
+    },
+    {
+      id: '8',
+      name: 'Luis Operario',
+      email: 'planta@maestranzas.com',
+      role: 'Trabajador de Planta',
+      status: 'active',
+    },
   ]);
 
   const [editingUser, setEditingUser] = useState<User | null>(null);
@@ -226,12 +261,13 @@ export function Usuarios() {
               <h3 className="text-[#1A1A1A] mb-1">Permisos por Rol</h3>
               <ul className="text-sm text-gray-600 space-y-1">
                 <li><strong>Administrador:</strong> Acceso total al sistema</li>
+                <li><strong>Gerente de Proyectos:</strong> Dashboard, Proyectos, Auditoría</li>
                 <li><strong>Gestor de Inventario:</strong> Dashboard, Inventario, Movimientos, Kits</li>
                 <li><strong>Comprador:</strong> Dashboard, Inventario y Historial de Precios, Proveedores</li>
                 <li><strong>Auditor:</strong> Dashboard, Auditoría</li>
                 <li><strong>Encargado de Logística:</strong> Dashboard, Inventario, Movimientos</li>
                 <li><strong>Jefe de Producción:</strong> Dashboard, Inventario, Kits</li>
-                <li><strong>Trabajador de Planta:</strong> Dashboard, Inventario (solo lectura)</li>
+                <li><strong>Trabajador de Planta:</strong> Dashboard, Inventario (solo lectura), Solicitudes</li>
               </ul>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Toaster } from "sonner"; // Asegúrate de tener instalada 'sonner' o ajusta la ruta a tu componente ui
+import { Toaster } from "sonner";
 
-// Imports de tus componentes (Mantenemos tu estructura)
+// Imports de componentes
 import { AuthProvider, useAuth } from "./components/auth/AuthProvider";
 import { LoginRegister } from "./components/auth/LoginRegister";
 import { Layout } from "./components/layout/Layout";
@@ -12,6 +12,10 @@ import { Kits } from "./components/views/Kits";
 import { Auditoria } from "./components/views/Auditoria";
 import { Usuarios } from "./components/views/Usuarios";
 import { Proveedores } from "./components/views/Proveedores";
+// NUEVOS IMPORTS
+import { Proyectos } from "./components/views/Proyectos";
+import { Solicitudes } from "./components/views/Solicitudes";
+
 // Interfaces
 interface InventoryItem {
   id: string;
@@ -160,7 +164,6 @@ function AppContent() {
           inventoryItems={inventoryItems}
           totalEntries={totalEntries}
           totalExits={totalExits}
-          // NOTA: No pasamos userRole aquí porque el Dashboard ya usa useAuth() internamente
         />
       )}
 
@@ -196,6 +199,16 @@ function AppContent() {
       )}
       
       {currentView === "usuarios" && <Usuarios />}
+
+      {/* NUEVAS VISTAS AGREGADAS */}
+      {currentView === "proyectos" && (
+        <Proyectos />
+      )}
+
+      {currentView === "solicitudes" && (
+        <Solicitudes items={inventoryItems} />
+      )}
+
     </Layout>
   );
 }
